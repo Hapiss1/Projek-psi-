@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GDGoC Archive Telkom University — Manajemen Dokumen & Analitik Survei</title>
+
+  <!-- Typography Pairing: Plus Jakarta Sans (Google Sans-like UI) + JetBrains Mono (Card Titles, Filenames & KPIs) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Material Design 3 Tokens & Floe Silhouettes -->
+  <link rel="stylesheet" href="styles/tokens.css" />
+
+  <!-- Modular Data & UI Components -->
+  <script defer src="js/surveyData.js"></script>
+  <script defer src="js/archiveData.js"></script>
+  <script defer src="js/components/Sidebar.js"></script>
+  <script defer src="js/components/TopBar.js"></script>
+  <script defer src="js/components/RepositoryView.js"></script>
+  <script defer src="js/components/UploadModal.js"></script>
+  <script defer src="js/components/InsightCard.js"></script>
+  <script defer src="js/components/VoiceAndTable.js"></script>
+  <script defer src="js/components/SurveyView.js"></script>
+  <script defer src="js/components/AdminViews.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body class="bg-[#F8FAFD] text-[#1F1F1F] h-screen overflow-hidden flex">
+  <!-- Mobile Drawer Backdrop -->
+  <div
+    id="mobileBackdrop"
+    data-action="close-mobile-sidebar"
+    class="fixed inset-0 bg-[#1F1F1F]/30 z-30 hidden lg:hidden"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Left Collapsible Sidebar -->
+  <aside
+    id="sidebarRoot"
+    aria-label="Navigasi utama GDGoC Archive"
+    class="gdgoc-sidebar fixed lg:static inset-y-0 left-0 z-40 h-full bg-white border-r border-[#E0E3EB] flex-shrink-0 -translate-x-full lg:translate-x-0"
+  ></aside>
+
+  <!-- Right Main Shell: TopBar + Active View -->
+  <div class="flex-1 flex flex-col min-w-0 h-full bg-[#F8FAFD]">
+    <header id="topBarRoot" class="flex-shrink-0 z-20"></header>
+
+    <main id="workspaceRoot" class="flex-1 overflow-y-auto bg-[#F8FAFD]">
+      <noscript>
+        <div class="max-w-xl mx-auto px-6 py-16 text-center">
+          <h1 class="text-xl font-bold text-[#1F1F1F] mb-2">GDGoC Archive Telkom University</h1>
+          <p class="text-sm text-[#5F6368]">
+            Aktifkan JavaScript untuk mengelola arsip dokumen digital, unggah anti-duplikasi, dan analitik survei pengurus.
+          </p>
+        </div>
+      </noscript>
+    </main>
+  </div>
+
+  <!-- Modal & Dialog Portal -->
+  <div id="overlayRoot"></div>
+
+  <!-- M3 Snackbar / Toast -->
+  <div
+    id="m3Toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-[70] px-4 py-2.5 rounded-full bg-[#1F1F1F] text-white text-[12.5px] font-medium shadow-lg translate-y-4 opacity-0 pointer-events-none transition-all duration-200"
+  >
+    <span id="m3ToastMessage"></span>
+  </div>
+</body>
+</html>

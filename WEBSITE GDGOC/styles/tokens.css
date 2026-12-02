@@ -1,0 +1,468 @@
+/* ==========================================================================
+   GDGoC Telkom University Survey Dashboard — Floe Layout x Google Material Design 3
+   ========================================================================== */
+
+:root {
+  /* Google Workspace & M3 Tonal Palette */
+  --m3-canvas: #F8FAFD;
+  --m3-surface: #FFFFFF;
+  --m3-surface-container: #F0F4F9;
+  --m3-surface-hover: #E7EEF8;
+  --m3-active-pill-bg: #C2E7FF;
+  --m3-active-pill-ink: #001D35;
+  --m3-border: #E0E3EB;
+  --m3-border-strong: #DADCE0;
+
+  /* Ink Hierarchy (WCAG >= 4.5:1) */
+  --m3-ink: #1F1F1F;
+  --m3-ink-secondary: #444746;
+  --m3-ink-muted: #5F6368;
+
+  /* 4 Google Brand Accents & Pastel Folder Themes */
+  --g-blue: #1A73E8;
+  --g-blue-bright: #4285F4;
+  --g-blue-body: #E8F0FE;
+  --g-blue-tab: #D2E3FC;
+  --g-blue-ink: #174EA6;
+
+  --g-red: #D93025;
+  --g-red-bright: #EA4335;
+  --g-red-body: #FCE8E6;
+  --g-red-tab: #FAD2CF;
+  --g-red-ink: #A50E0E;
+
+  --g-yellow: #F9AB00;
+  --g-yellow-bright: #FBBC04;
+  --g-yellow-body: #FEF7E0;
+  --g-yellow-tab: #FEEFC3;
+  --g-yellow-ink: #7A4F01;
+
+  --g-green: #1E8E3E;
+  --g-green-bright: #34A853;
+  --g-green-body: #E6F4EA;
+  --g-green-tab: #CEEAD6;
+  --g-green-ink: #137333;
+
+  /* State Layers */
+  --m3-state-hover: rgba(26, 115, 232, 0.08);
+  --m3-state-press: rgba(26, 115, 232, 0.14);
+
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Roboto Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Radii & M3 Elevation */
+  --radius-card: 18px;
+  --radius-pill: 9999px;
+  --shadow-card: 0 1px 2px rgba(60, 64, 67, 0.06), 0 4px 14px rgba(60, 64, 67, 0.04);
+  --shadow-card-hover: 0 4px 16px rgba(60, 64, 67, 0.12), 0 1px 3px rgba(60, 64, 67, 0.06);
+  --shadow-popover: 0 8px 28px rgba(60, 64, 67, 0.16), 0 2px 6px rgba(60, 64, 67, 0.08);
+
+  /* M3 Motion */
+  --ease-m3: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 160ms;
+  --duration-med: 240ms;
+}
+
+/* Base & Themed Browser Surfaces */
+html {
+  font-family: var(--font-sans);
+  color: var(--m3-ink);
+  background-color: var(--m3-canvas);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: var(--m3-canvas);
+  color: var(--m3-ink);
+  caret-color: var(--g-blue);
+}
+
+::selection {
+  background-color: var(--g-blue-tab);
+  color: var(--m3-active-pill-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--g-blue);
+  outline-offset: 2px;
+}
+
+/* Subtle Google Workspace Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #D2D7E0 transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #D2D7E0;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #AEB6C4;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* M3 State Layer Interactive Helpers */
+.m3-state-btn {
+  transition: background-color var(--duration-fast) var(--ease-m3),
+              color var(--duration-fast) var(--ease-m3),
+              transform var(--duration-fast) var(--ease-m3),
+              box-shadow var(--duration-fast) var(--ease-m3);
+}
+
+.m3-state-btn:hover {
+  background-color: var(--m3-state-hover);
+}
+
+.m3-state-btn:active {
+  transform: scale(0.98);
+}
+
+/* ==========================================================================
+   Collapsible Left Sidebar (~260px -> 72px rail)
+   ========================================================================== */
+
+.gdgoc-sidebar {
+  width: 260px;
+  transition: width var(--duration-med) var(--ease-m3),
+              transform var(--duration-med) var(--ease-m3);
+}
+
+.gdgoc-sidebar.is-collapsed {
+  width: 72px;
+}
+
+.gdgoc-sidebar.is-collapsed .sidebar-label,
+.gdgoc-sidebar.is-collapsed .sidebar-section-heading,
+.gdgoc-sidebar.is-collapsed .sidebar-pin-title,
+.gdgoc-sidebar.is-collapsed .sidebar-pin-star,
+.gdgoc-sidebar.is-collapsed .sidebar-brand-text {
+  display: none;
+}
+
+.gdgoc-sidebar.is-collapsed .sidebar-nav-item,
+.gdgoc-sidebar.is-collapsed .sidebar-pin-item {
+  justify-content: center;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.gdgoc-sidebar.is-collapsed .sidebar-header {
+  flex-direction: column;
+  gap: 10px;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.gdgoc-sidebar.is-collapsed .sidebar-count-badge {
+  position: absolute;
+  top: 3px;
+  right: 10px;
+  min-width: 17px;
+  height: 17px;
+  font-size: 9.5px;
+}
+
+/* ==========================================================================
+   Floe Layered Pastel Folder Card Silhouette (4 Google Themes)
+   ========================================================================== */
+
+.folder-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform var(--duration-med) var(--ease-m3);
+}
+
+.folder-card:hover {
+  transform: translateY(-2px);
+}
+
+.folder-card:active {
+  transform: scale(0.985);
+}
+
+.folder-card.is-highlighted .folder-front-body {
+  box-shadow: 0 0 0 2px var(--folder-accent), var(--shadow-card-hover);
+}
+
+.folder-back-header {
+  display: flex;
+  align-items: flex-end;
+  height: 18px;
+  pointer-events: none;
+}
+
+.folder-back-tab {
+  width: 96px;
+  height: 18px;
+  border-radius: 14px 8px 0 0;
+  background-color: var(--folder-tab);
+  flex-shrink: 0;
+}
+
+.folder-back-curve {
+  width: 28px;
+  height: 18px;
+  flex-shrink: 0;
+  display: block;
+  margin-left: -2px;
+  fill: var(--folder-tab);
+}
+
+.folder-back-rim {
+  flex: 1;
+  height: 20px;
+  margin-bottom: -13px;
+  background-color: var(--folder-tab);
+  border-radius: 0 18px 0 0;
+  margin-left: -2px;
+}
+
+.folder-front-wrap {
+  position: relative;
+  z-index: 1;
+  margin-top: -11px;
+  display: flex;
+  flex-direction: column;
+}
+
+.folder-front-header {
+  display: flex;
+  align-items: flex-end;
+  height: 11px;
+  pointer-events: none;
+}
+
+.folder-front-tab {
+  width: 92px;
+  height: 11px;
+  border-radius: 11px 6px 0 0;
+  background-color: var(--folder-body);
+  flex-shrink: 0;
+}
+
+.folder-front-curve {
+  width: 24px;
+  height: 11px;
+  flex-shrink: 0;
+  display: block;
+  margin-left: -2px;
+  fill: var(--folder-body);
+}
+
+.folder-front-body {
+  background-color: var(--folder-body);
+  border-radius: 0 16px 18px 18px;
+  padding: 12px 16px 14px;
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow-card);
+  transition: box-shadow var(--duration-med) var(--ease-m3);
+}
+
+.folder-card:hover .folder-front-body {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.folder-divider {
+  border-top: 1px solid rgba(31, 31, 31, 0.08);
+}
+
+/* ==========================================================================
+   Floe Overlapping Insight Card Anatomy (Editorial Cover + Curved White Sheet)
+   ========================================================================== */
+
+.insight-card {
+  background-color: var(--m3-surface);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--m3-border);
+  box-shadow: var(--shadow-card);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--duration-med) var(--ease-m3),
+              box-shadow var(--duration-med) var(--ease-m3),
+              border-color var(--duration-fast) var(--ease-m3);
+}
+
+.insight-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: #C9D2E3;
+}
+
+.insight-card.is-pulsed {
+  box-shadow: 0 0 0 2px var(--g-blue), var(--shadow-card-hover);
+}
+
+.insight-card-inner {
+  border-radius: calc(var(--radius-card) - 1px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  background-color: var(--m3-surface);
+}
+
+.insight-cover-wrap {
+  position: relative;
+  height: 92px;
+  overflow: hidden;
+  background-color: var(--m3-surface-container);
+}
+
+.insight-cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 380ms var(--ease-m3);
+}
+
+.insight-card:hover .insight-cover-img {
+  transform: scale(1.03);
+}
+
+.insight-body-wrap {
+  position: relative;
+  background-color: var(--m3-surface);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.insight-overlap-cap {
+  position: absolute;
+  top: -22px;
+  left: 0;
+  right: 0;
+  height: 23px;
+  display: flex;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.insight-overlap-left {
+  flex: 1;
+  height: 23px;
+  background-color: var(--m3-surface);
+  border-top-left-radius: 18px;
+  border-top-right-radius: 18px;
+}
+
+.insight-overlap-notch {
+  width: 82px;
+  height: 23px;
+  flex-shrink: 0;
+  display: block;
+  margin-left: -14px;
+  fill: var(--m3-surface);
+}
+
+.insight-expand-pill {
+  position: absolute;
+  top: -28px;
+  right: 12px;
+  width: 38px;
+  height: 24px;
+  border-radius: 9999px;
+  background-color: #FFFFFF;
+  color: var(--m3-ink-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(60, 64, 67, 0.14);
+  border: 1px solid rgba(60, 64, 67, 0.08);
+  z-index: 10;
+  transition: background-color var(--duration-fast) var(--ease-m3),
+              color var(--duration-fast) var(--ease-m3),
+              transform var(--duration-fast) var(--ease-m3);
+}
+
+.insight-expand-pill:hover {
+  background-color: var(--g-blue-body);
+  color: var(--g-blue);
+  transform: scale(1.05);
+}
+
+.insight-expand-pill:active {
+  transform: scale(0.95);
+}
+
+.insight-body-content {
+  position: relative;
+  z-index: 2;
+  padding: 2px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* Interactive Chart Micro-Animations */
+.bar-fill {
+  transition: width 360ms var(--ease-m3);
+}
+
+.donut-slice {
+  transition: stroke-width 180ms var(--ease-m3), opacity 180ms var(--ease-m3);
+  cursor: pointer;
+}
+
+.donut-slice:hover {
+  opacity: 0.88;
+}
+
+/* Popover & Keycaps */
+.m3-popover {
+  background-color: #FFFFFF;
+  border: 1px solid var(--m3-border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-popover);
+}
+
+.m3-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--m3-ink-muted);
+  background-color: #FFFFFF;
+  border: 1px solid var(--m3-border-strong);
+  border-radius: 6px;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

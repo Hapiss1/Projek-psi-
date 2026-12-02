@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 200" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="gRed" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAD2CF"/>
+      <stop offset="55%" stop-color="#FCE8E6"/>
+      <stop offset="100%" stop-color="#FDECEB"/>
+    </linearGradient>
+    <pattern id="redGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#D93025" stroke-opacity="0.10" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="200" fill="url(#gRed)"/>
+  <rect width="600" height="200" fill="url(#redGrid)"/>
+  <path d="M-20 164 C135 102 250 165 405 105 C495 70 560 95 620 70 L620 210 L-20 210 Z" fill="#EA4335" fill-opacity="0.16"/>
+  <path d="M-20 185 C175 140 315 178 490 128 C550 110 590 118 620 112 L620 210 L-20 210 Z" fill="#D93025" fill-opacity="0.12"/>
+  <rect x="448" y="24" width="84" height="84" rx="22" transform="rotate(14 490 66)" fill="#EA4335" fill-opacity="0.14"/>
+</svg>

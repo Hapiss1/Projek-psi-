@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 200" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="gYellow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FEEFC3"/>
+      <stop offset="55%" stop-color="#FEF7E0"/>
+      <stop offset="100%" stop-color="#E8F0FE"/>
+    </linearGradient>
+    <pattern id="yellowGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#F9AB00" stroke-opacity="0.15" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="200" fill="url(#gYellow)"/>
+  <rect width="600" height="200" fill="url(#yellowGrid)"/>
+  <path d="M-20 148 C145 96 275 162 430 104 C515 72 570 86 620 66 L620 210 L-20 210 Z" fill="#FBBC04" fill-opacity="0.22"/>
+  <path d="M240 210 C340 132 455 152 620 96 L620 210 Z" fill="#4285F4" fill-opacity="0.14"/>
+  <circle cx="110" cy="54" r="46" fill="#FBBC04" fill-opacity="0.20"/>
+  <circle cx="496" cy="56" r="28" fill="#1A73E8" fill-opacity="0.14"/>
+</svg>
